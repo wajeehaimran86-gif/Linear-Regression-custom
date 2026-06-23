@@ -11,6 +11,7 @@ from preprocessing import (
 )
 
 from linear_regression import LinearRegressionCustom
+from plot import plot_results
 
 from metrics import (
     mean_absolute_error,
@@ -39,7 +40,6 @@ def main():
     # -------------------------------
     # Load Dataset
     # -------------------------------
-
     data = load_data(args.data)
 
     print("=" * 50)
@@ -52,17 +52,14 @@ def main():
     # -------------------------------
     # Missing Values
     # -------------------------------
-
     data = handle_missing_values(data)
 
     # -------------------------------
     # Features & Target
     # -------------------------------
-
     X, y = split_features_target(data, args.target)
 
     print("\nInput Features:")
-
     for column in data.columns:
         if column != args.target:
             print("-", column)
@@ -73,7 +70,6 @@ def main():
     # -------------------------------
     # Train Test Split
     # -------------------------------
-
     X_train, X_test, y_train, y_test = train_test_split_custom(X, y)
 
     print("\nTraining Samples :", len(X_train))
@@ -82,7 +78,6 @@ def main():
     # -------------------------------
     # Feature Scaling
     # -------------------------------
-
     scaler = StandardScalerCustom()
 
     X_train = scaler.fit_transform(X_train)
@@ -91,7 +86,6 @@ def main():
     # -------------------------------
     # Model
     # -------------------------------
-
     model = LinearRegressionCustom(
         learning_rate=args.lr,
         epochs=args.epochs
@@ -102,13 +96,16 @@ def main():
     # -------------------------------
     # Prediction
     # -------------------------------
-
     predictions = model.predict(X_test)
+
+    # -------------------------------
+    # Plot Results (FIXED)
+    # -------------------------------
+    plot_results(y_test, predictions)
 
     # -------------------------------
     # Metrics
     # -------------------------------
-
     mae = mean_absolute_error(y_test, predictions)
     mse = mean_squared_error(y_test, predictions)
     rmse = root_mean_squared_error(y_test, predictions)
@@ -132,7 +129,6 @@ def main():
     # -------------------------------
     # Save Predictions
     # -------------------------------
-
     os.makedirs("outputs", exist_ok=True)
 
     prediction_df = pd.DataFrame({
@@ -141,7 +137,6 @@ def main():
     })
 
     output_path = "outputs/predictions.csv"
-
     prediction_df.to_csv(output_path, index=False)
 
     print("\nPredictions saved to:")

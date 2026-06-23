@@ -1,13 +1,17 @@
 import matplotlib.pyplot as plt
 
-def plot_results(X, y, y_pred):
+def plot_results(y_true, y_pred):
 
-    plt.scatter(X, y, color='blue', label='Actual Data')
-    plt.plot(X, y_pred, color='red', label='Predicted Line')
+    plt.scatter(y_true, y_pred, color='blue', label='Predictions')
 
-    plt.xlabel("X")
-    plt.ylabel("Y")
-    plt.title("Linear Regression Result")
+    # perfect line reference
+    plt.plot([min(y_true), max(y_true)],
+             [min(y_true), max(y_true)],
+             color='red', label='Perfect Fit')
+
+    plt.xlabel("Actual Values")
+    plt.ylabel("Predicted Values")
+    plt.title("Linear Regression Results")
     plt.legend()
     plt.grid(True)
 
