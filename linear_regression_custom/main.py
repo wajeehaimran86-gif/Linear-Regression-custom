@@ -120,7 +120,6 @@ def main():
 
     print("\nBias:")
     print(model.bias)
-
     print("\nMAE :", round(mae, 4))
     print("MSE :", round(mse, 4))
     print("RMSE:", round(rmse, 4))

@@ -1,3 +1,4 @@
+
 import pandas as pd
 import numpy as np
 
@@ -81,4 +82,4 @@ class StandardScalerCustom:
     def fit_transform(self, X):
 
         self.fit(X)
-        return self.transform(X)
+        return self.transform(X)  

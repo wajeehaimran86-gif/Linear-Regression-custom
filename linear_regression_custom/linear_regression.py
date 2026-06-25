@@ -9,7 +9,7 @@ class LinearRegressionCustom:
         self.epochs = epochs
 
         self.weights = None
-        self.bias = 0
+        self.bias = 0.0
 
         self.loss_history = []
 
